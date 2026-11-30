@@ -2,7 +2,7 @@ public class LLStack {
 
     public list l;
     public int count;
-    public record list(String s, list rest){}
+    public record list(Object s, list rest){}
 
     public LLStack(){
         l = null;
@@ -42,17 +42,17 @@ public class LLStack {
         l = new list( s, l);
         count++;
     }
-    public String pop(){
+    public Object pop(){
         if(count ==0){
             throw new IndexOutOfBoundsException();
         }
-        String s = l.s();
+        Object s = l.s();
         l=l.rest();
         count--;
         return s;
     }
 
-    public String peek(){
+    public Object peek(){
         if(count ==0){
             throw new IndexOutOfBoundsException();
         }

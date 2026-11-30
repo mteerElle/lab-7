@@ -8,18 +8,44 @@ public class Tree {
     }
 
     public int countNodes(Tree tree){
-        int count = 0;
         list t = tree.li;
-         return switch(t){
-             case (t.l != null && t.r != null) -> {
-                 return
-             }
-             case(t.r ==null) -> {
-                return
-             }
+         return countHelper(t);
+    }
+    public int countHelper(list list){
+        int count = 0;
+        if(list.r !=null){
+            return count +1 + countHelper(list.r);
+        }
+        if (list.l != null){
+            return count + 1 + countHelper(list.l);
+        }
+        return count;
+    }
 
-         }
+    public void mirror(Tree tre){
+        //yikes
+    }
 
+    public LLStack preorder(Tree tre){
+        LLStack vals = new LLStack();
+        if(tre.li.o != null){
+            vals.push(tre.li.o ); //fix ts idk
+        }
+        if(tre.li.l != null){
+
+        }
+        if(tre.li.r != null){
+
+        }
+        return vals;
+    }
+
+    public LLStack findPath( Object val, Tree tre){
+        LLStack path = new LLStack();
+
+
+
+        return path;
     }
 
 }
